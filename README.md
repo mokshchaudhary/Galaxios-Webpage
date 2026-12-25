@@ -86,6 +86,8 @@ node stamp.js                # run before every upload
 | `check.html`, `check.js` | Step-by-step connection checks |
 | `simulated-watch.js` | The pretend watch behind `?demo` |
 
-## Credits
+## Licence and credits
+
+Free to use, change and share under the [MIT licence](LICENSE).
 
 The data format, and the way some numbers are counted, come from [Galaxios](https://github.com/sherifrahim/galaxios), used under its MIT licence (see [its text](docs/galaxios-license.txt)). This project isn't connected to Galaxios, beacio, Samsung or Apple, and it isn't a medical device.
