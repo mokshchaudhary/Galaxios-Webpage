@@ -1,38 +1,68 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="96" height="96" alt="">
+
 # Galaxios Webpage
 
-Reads a Samsung Galaxy Watch on an iPhone, over Bluetooth, from a website. Your health data stays on your phone.
+**Your Samsung Galaxy Watch on your iPhone, from a website.**<br>
+Health, workouts and watch controls over Bluetooth. No account and no server.
 
-**Try it with made-up numbers:** https://mokshchaudhary.github.io/Galaxios-Webpage/?demo
+<a href="https://mokshchaudhary.github.io/Galaxios-Webpage/"><img src="docs/open.svg" height="50" alt="Open the Website"></a>&nbsp;
+<a href="https://mokshchaudhary.github.io/Galaxios-Webpage/?demo"><img src="docs/demo.svg" height="50" alt="Try the Demo"></a>
+
+<sub>The demo uses made-up numbers and works in any browser, without a watch.</sub>
+
+<br>
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/summary-dark.png"><img src="docs/summary.png" width="200" alt="Summary with battery, steps, heart rate and sleep"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.png"><img src="docs/steps.png" width="200" alt="Steps of the last seven days with trends"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/workout-dark.png"><img src="docs/workout.png" width="200" alt="A run with its route"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/watch-dark.png"><img src="docs/watch.png" width="200" alt="My Watch with its options"></picture>
+
+</div>
 
 ## What it does
 
-- **Health:** steps, distance, floors, heart rate, sleep and energy, by day, week and month, with trends and a step goal
-- **Workouts:** route, pace, splits and heart rate, with GPX export
-- **Apple Health:** hands new data to an Apple Shortcut, by itself after each update if you like
-- **Watch:** battery, ring the watch, see, open and remove its apps
-- **History:** kept on the phone, with backup, restore and CSV export
-- Works offline once opened, in light and dark
+| | |
+| --- | --- |
+| ❤️ **Health** | Steps, distance, floors, heart rate, sleep and energy by day, week and month, with trends and a step goal |
+| 🏃 **Workouts** | Route, pace, splits and heart rate, with GPX export |
+| 🍎 **Apple Health** | Hands new data to an Apple Shortcut, by itself after each update if you like |
+| ⌚ **Watch** | Battery, ring the watch, and see, open or remove its apps |
+| 💾 **History** | Kept on your phone, with backup, restore and CSV export |
+| ✈️ **Offline** | Opens without internet after the first visit, in light and dark |
 
-## What you need
+## Get started
 
-1. A Galaxy Watch with [Galaxios](https://github.com/sherifrahim/galaxios) installed. This page was made for version 1.6.1 and used with a Watch4.
-2. An iPhone with the [beacio](https://beacio.com/setup) extension for Safari, because Safari can't use Bluetooth by itself.
+**You need**
 
-Then:
+- A Galaxy Watch with [Galaxios](https://github.com/sherifrahim/galaxios) installed. This page was made for version 1.6.1 and used with a Watch4.
+- An iPhone with the [beacio](https://beacio.com/setup) extension, because Safari can't use Bluetooth by itself.
 
-1. Pair the watch with the iPhone.
-2. Open https://mokshchaudhary.github.io/Galaxios-Webpage/ in a normal Safari tab. It doesn't work from a Home Screen icon.
+**Then**
+
+1. Pair the watch with your iPhone.
+2. [Open the website](https://mokshchaudhary.github.io/Galaxios-Webpage/) in a normal Safari tab. It doesn't work from a Home Screen icon.
 3. Turn on beacio for the website and tap **Connect Your Watch**.
 
-For Apple Health, open **My Watch > Apple Health** and follow the steps there. They need iOS 27 and an iPhone with Apple Intelligence.
+<details>
+<summary><b>Send data to Apple Health</b></summary>
+<br>
+
+Open **My Watch > Apple Health** on the website and follow the steps there. You make an Apple Shortcut once, by pasting a description. This needs iOS 27 and an iPhone with Apple Intelligence.
+
+</details>
 
 ## Privacy
 
-There is no server, account or tracking. A content security policy blocks the usual ways a page sends data to a server. Records are kept in Safari's own storage for this website. Data only leaves it when you save a file or send it to Apple Health.
+> [!NOTE]
+> There is no server, account or tracking. Your records stay in Safari's own storage, and only leave it when you save a file or send them to Apple Health.
 
-Safari can clear that storage if you don't open the page for about a week, so save a backup now and then. Backup files contain your health data.
+- A content security policy blocks the usual ways a page sends data to a server.
+- The page never tells the watch that health records have arrived, so other apps can still fetch them.
 
-The page never tells the watch that health records have arrived, so other apps can still fetch them.
+> [!IMPORTANT]
+> Safari can clear that storage if you don't open the page for about a week, so save a backup now and then. Backup files contain your health data.
 
 ## Working on it
 
