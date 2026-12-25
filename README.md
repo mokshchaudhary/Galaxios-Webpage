@@ -14,10 +14,10 @@ Health, workouts and watch controls over Bluetooth. No account and no server.
 
 <br>
 
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/summary-dark.png"><img src="docs/summary.png" width="160" alt="Summary with battery, steps, heart rate and sleep"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.png"><img src="docs/steps.png" width="160" alt="Steps of the last seven days with trends"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/workout-dark.png"><img src="docs/workout.png" width="160" alt="A run with its route"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/watch-dark.png"><img src="docs/watch.png" width="160" alt="My Watch with its options"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/summary-dark.png"><img src="docs/summary.png" width="150" alt="Summary with battery, steps, heart rate and sleep"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.png"><img src="docs/steps.png" width="150" alt="Steps of the last seven days with trends"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/workout-dark.png"><img src="docs/workout.png" width="150" alt="A run with its route"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/watch-dark.png"><img src="docs/watch.png" width="150" alt="My Watch with its options"></picture>
 
 </div>
 
