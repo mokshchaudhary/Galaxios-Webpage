@@ -1,0 +1,6 @@
+.vercel
+*.log
+.DS_Store
+# Backups and exports hold health data
+Watch history *
+*.gpx

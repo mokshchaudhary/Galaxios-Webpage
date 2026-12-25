@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- The page itself may not send anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; img-src 'self' data:">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:,">
+<title>Watch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Icons, drawn for this page -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="6"/><path d="M8.5 6.5 9.2 2.5h5.6l.7 4M8.5 17.5l.7 4h5.6l.7-4"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.8" fill="currentColor"/><path d="M12.5 8.5 10.500 14l3 2.500 1 5M10.500 14l-1.200 3.500L6.500 21M12.500 8.500 9 10l-1 3M12.500 8.500l2 3 3 1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.500S3.500 15.400 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500C20.500 15.400 12 20.500 12 20.500Z"/></symbol>
+  <symbol id="i-hearto" viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.400 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500C20.500 15.400 12 20.500 12 20.500Z"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 5v14M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="12" r="1.900" fill="currentColor"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c1 3.500 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.500 1.200-4 2.300-5 .2 1.500.9 2.300 1.700 2.500C10.200 8.500 10.500 5.500 12 3Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.800a2.300 2.300 0 0 0 4 0"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="7.500" cy="7.500" r="3.200"/><circle cx="16.500" cy="7.500" r="3.200"/><circle cx="7.500" cy="16.500" r="3.200"/><circle cx="16.500" cy="16.500" r="3.200"/></g></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v10.500M7.500 10.500 12 15l4.500-4.500M4.500 16v3.500h15V16"/></symbol>
+  <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m7 7.500 10 9L12 21V3l5 4.500-10 9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path stroke-width="3" d="M12 10.500V19M12 5v.1"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4v5h-5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+
+<header>
+  <div class="grow">
+    <h1 id="title" tabindex="-1">Summary</h1>
+    <div class="status"><span id="dot" class="dot"></span><span id="status" role="status"></span><button id="refresh" type="button" hidden><svg aria-hidden="true"><use href="#i-again"/></svg><span></span></button></div>
+  </div>
+  <nav aria-label="Pages">
+    <a href="#" data-page="summary" aria-label="Summary" title="Summary"><svg><use href="#i-hearto"/></svg></a>
+    <a href="#workouts" data-page="workouts" aria-label="Workouts" title="Workouts"><svg><use href="#i-walk"/></svg></a>
+    <a href="#watch" data-page="watch" aria-label="My Watch" title="My Watch"><svg><use href="#i-watch"/></svg></a>
+  </nav>
+</header>
+<p id="update" class="card" hidden><span class="grow">A new version of this page is ready.</span><button id="reload" type="button">Reload</button></p>
+<p id="ready" class="card" hidden><span class="grow">New data is ready for Apple Health.</span><button id="ready-send" type="button">Send</button></p>
+<div id="pull" aria-hidden="true"><svg><use href="#i-again"/></svg></div>
+
+<main id="summary" hidden>
+  <p id="demo" class="card note" hidden><strong>Demo.</strong> These are made-up numbers from a simulated watch.</p>
+  <p id="storage" class="card note" role="alert" hidden></p>
+
+  <section class="card" aria-label="Watch">
+    <div class="watch">
+      <div class="ring battery">
+        <svg viewBox="0 0 84 84" role="img" id="battery-ring"><circle class="track" cx="42" cy="42" r="37"/><circle class="fill" id="battery-fill" cx="42" cy="42" r="37" pathLength="100"/></svg>
+        <svg class="icon"><use href="#i-watch"/></svg>
+      </div>
+      <div class="grow">
+        <div class="name" id="name">Galaxy Watch</div>
+        <div class="big" id="battery">--</div>
+        <div class="soft" id="caption"></div>
+      </div>
+    </div>
+    <div id="connect-box" hidden>
+      <p id="problem"></p>
+      <a id="get-beacio" href="https://apps.apple.com/app/id6761301368" rel="noreferrer" hidden>Get beacio on the App Store</a>
+      <button class="main" id="connect" type="button">Connect</button>
+      <button class="plain" id="choose" type="button">Choose a different watch</button>
+    </div>
+  </section>
+
+  <h2>Today</h2>
+  <section class="card activity" aria-label="Activity">
+    <div class="ring move">
+      <svg viewBox="0 0 112 112" role="img" id="steps-ring"><circle class="track" cx="56" cy="56" r="49"/><circle class="fill" id="steps-fill" cx="56" cy="56" r="49" pathLength="100"/></svg>
+      <svg class="icon"><use href="#i-walk"/></svg>
+    </div>
+    <div class="grow">
+      <a class="row steps" href="#steps"><span><span class="label">Steps</span><b id="v-steps">--</b> <i id="goal"></i></span><svg class="chevron"><use href="#i-right"/></svg></a>
+      <a class="row" href="#distance"><span><span class="label">Distance</span><b id="v-distance">--</b> <i>km</i></span><svg class="chevron"><use href="#i-right"/></svg></a>
+      <a class="row" href="#floors"><span><span class="label">Flights Climbed</span><b id="v-floors">--</b></span><svg class="chevron"><use href="#i-right"/></svg></a>
+    </div>
+  </section>
+
+  <div class="tiles">
+    <a class="card tile heart" href="#heart"><span class="title"><svg><use href="#i-heart"/></svg>Heart Rate</span><span class="value"><b id="v-heart">--</b> <i>BPM</i></span><span class="label" id="c-heart"></span></a>
+    <a class="card tile heart" href="#heart"><span class="title"><svg><use href="#i-hearto"/></svg>Resting Rate</span><span class="value"><b id="v-resting">--</b> <i>BPM</i></span><span class="label" id="c-resting"></span></a>
+    <a class="card tile sleep" href="#sleep"><span class="title"><svg><use href="#i-bed"/></svg>Sleep</span><span class="value"><b id="v-sleep">--</b> <i>hr</i></span><span class="label" id="c-sleep"></span></a>
+    <a class="card tile energy" href="#energy"><span class="title"><svg><use href="#i-flame"/></svg>Total Energy</span><span class="value"><b id="v-energy">--</b> <i>kcal</i></span><span class="label" id="c-energy"></span></a>
+  </div>
+</main>
+
+<main id="detail" hidden>
+  <section class="card">
+    <div class="segments" id="periods" role="group" aria-label="Period">
+      <button type="button" data-period="day">Day</button><button type="button" data-period="week">Week</button><button type="button" data-period="month">Month</button>
+    </div>
+    <div class="when">
+      <button type="button" id="earlier" aria-label="Earlier"><svg><use href="#i-left"/></svg></button>
+      <span id="d-when" aria-live="polite"></span>
+      <button type="button" id="later" aria-label="Later"><svg><use href="#i-right"/></svg></button>
+    </div>
+    <div class="over" id="d-over"></div>
+    <div class="total"><b class="big" id="d-value"></b> <i id="d-unit"></i></div>
+    <div id="chart"></div>
+    <table class="hidden" id="table"><caption></caption><tbody></tbody></table>
+  </section>
+  <p class="foot" id="d-foot"></p>
+  <div id="trends" hidden>
+    <h2>Trends</h2>
+    <dl class="card list" id="trend-list"></dl>
+    <p class="foot" id="trend-foot"></p>
+  </div>
+  <div id="goal-box" hidden>
+    <h2>Goal</h2>
+    <div class="card goal">
+      <span id="goal-label">Daily Steps</span><output id="goal-value" aria-live="polite"></output>
+      <button type="button" id="less" aria-label="Lower the goal by 500">&minus;</button><button type="button" id="more" aria-label="Raise the goal by 500">+</button>
+    </div>
+  </div>
+</main>
+
+<main id="history" hidden>
+  <dl class="card list">
+    <div><dt>Saved on this iPhone</dt><dd id="h-count"></dd></div>
+    <div><dt>Goes back to</dt><dd id="h-since"></dd></div>
+    <div><dt>Last update</dt><dd id="h-update"></dd></div>
+    <div><dt>Last backup</dt><dd id="h-backup"></dd></div>
+  </dl>
+  <button class="main" id="backup" type="button">Save a Backup</button>
+  <button class="second" id="restore" type="button">Restore from a Backup</button>
+  <button class="second" id="csv" type="button">Export as a Spreadsheet (CSV)</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <p class="foot" id="h-message" role="status"></p>
+  <p class="foot">Each update only fetches records that aren't saved here yet.</p>
+  <p class="foot">Your history is only kept in Safari on this iPhone. Safari may clear it if you don't open this page for about a week, or when you clear website data. The watch keeps about 30 days, so a backup is the only copy of anything older.</p>
+  <p class="foot">The backup is a file with your health data in it, so save it somewhere private.</p>
+</main>
+
+<main id="health" hidden>
+  <p class="card note" id="a-demo" hidden><strong>Demo.</strong> Nothing is sent from here, so made-up numbers can't reach your Health app.</p>
+  <section class="card" id="a-ask" hidden>
+    <h2>Did it arrive?</h2>
+    <p class="soft" id="a-question"></p>
+    <button class="main" id="a-yes" type="button">Yes</button>
+    <button class="plain" id="a-no" type="button">No, I'll send it again</button>
+  </section>
+  <section class="card">
+    <h2>Send</h2>
+    <p class="soft" id="a-state" role="status"></p>
+    <button class="main" id="a-send" type="button">Send</button>
+    <button class="plain" id="a-earlier" type="button" hidden></button>
+  </section>
+  <section class="card">
+    <label class="switch"><b>Sync Automatically</b><input type="checkbox" role="switch" id="a-auto" aria-describedby="a-auto-note"></label>
+    <p class="soft" id="a-auto-note"></p>
+    <p class="soft" id="a-last" hidden></p>
+    <button class="plain" id="a-undo" type="button" hidden>Not in Health? Undo it</button>
+  </section>
+  <details class="card" id="a-setup">
+    <summary>Set up the shortcut</summary>
+    <p class="soft">Once. Apple's Shortcuts app does the saving, because a website isn't allowed to.</p>
+    <ol>
+      <li>Copy this description. <button class="second tint" id="a-words" type="button">Copy Description</button></li>
+      <li>In <b>Shortcuts</b>, tap <b>New Shortcut</b> and paste it into <b>Describe a Shortcut</b>.</li>
+      <li>Check the result. It should have five repeats with a <b>Log Health Sample</b> inside and one with <b>Log Workout</b>, open Safari at the end, and be named exactly <b>Watch to Health</b>. <button class="second tint" id="a-copy" type="button">Copy Name</button></li>
+      <li>Come back here and tap <b>Send a Test</b>. Allow Health access when it asks.</li>
+    </ol>
+    <p class="soft">This needs iOS 27 and an iPhone 15 Pro or later, with Apple Intelligence on.</p>
+    <details class="hand"><summary>Read the description</summary>
+    <div class="words" id="a-text"><p>Make a shortcut named "Watch to Health" that receives text as input. Get a dictionary from the Shortcut Input.</p>
+    <p>Get the value for the key "heart" from that dictionary and repeat with each item in it. For each item, use Log Health Sample to log a Heart Rate sample in BPM. The value is the item's key "v" and the date is the item's key "a".</p>
+    <p>After that loop, get the value for the key "sleep" from the same first dictionary and repeat with each item in it. For each item, use Log Health Sample to log a Sleep sample with the value Asleep. The start date is the item's key "a" and the end date is the item's key "b".</p>
+    <p>Then add three more loops in the same way, each using the same first dictionary. In each one the value is the item's key "v", the start date is the item's key "a" and the end date is the item's key "b". If there is only one date field, use "a".</p>
+    <p>The key "steps" logs Steps. The key "distance" logs Walking + Running Distance in kilometers. The key "floors" logs Flights Climbed.</p>
+    <p id="a-workouts">Get the value for the key "workouts" from the same first dictionary and repeat with each item in it. For each item, use Log Workout. The type is the item's key "t", the date is the item's key "a", the duration is the item's key "s" in seconds, the calories are the item's key "k" in kcal and the distance is the item's key "d" in kilometers. If the type can't be taken from the item, use an If for each of these types instead: Running, Walking, Cycling, Hiking, Traditional Strength Training, High Intensity Interval Training, Yoga, Other.</p>
+    <p>After all the loops, open the Safari app.</p></div>
+    </details>
+  </details>
+  <details class="card" id="a-more" hidden>
+    <summary>Add workouts</summary>
+    <p class="soft">Your shortcut needs one more step for them, once.</p>
+    <ol>
+      <li>Copy the change. <button class="second tint" id="a-change" type="button">Copy Change</button></li>
+      <li>In <b>Shortcuts</b>, open <b>Watch to Health</b> for editing and paste it where you can describe a change.</li>
+      <li>Check that there's a new repeat with <b>Log Workout</b> inside, and that Safari is still opened at the end.</li>
+      <li>Come back here, turn on <b>Workouts</b> below and tap <b>Send to Apple Health</b>. Your newest workout goes first.</li>
+    </ol>
+  </details>
+  <section class="card">
+    <h2>What to Send</h2>
+    <div id="a-kinds"></div>
+  </section>
+  <p class="foot">Your iPhone already counts steps, distance and flights while you carry it. If you send them too and Health shows too many, turn them off here, or put one source first in Health under Steps, Data Sources &amp; Access.</p>
+  <p class="foot">Heart rate goes as an average per 10 minutes, steps, distance and flights as totals per hour. Everything is only sent once.</p>
+  <p class="foot">Workouts go with their type, time, energy and distance. Routes and splits stay here.</p>
+</main>
+
+<main id="workouts" hidden>
+  <div id="w-list"></div>
+</main>
+
+<main id="workout" hidden>
+  <p class="soft" id="w-when"></p>
+  <section class="card"><dl class="stats wide" id="w-stats"></dl></section>
+  <section class="card" id="w-route-box"><h2>Route</h2><div id="w-route"></div></section>
+  <section class="card heart" id="w-heart-box"><h2>Heart Rate</h2><div id="w-heart" class="chart"></div></section>
+  <section class="card" id="w-splits-box"><h2>Kilometres</h2><dl class="list flat" id="w-splits"></dl></section>
+  <button class="second" id="w-gpx" type="button">Export the Route (GPX)</button>
+</main>
+
+<main id="watch" hidden>
+  <p class="card note" id="m-offline" hidden>Connect your watch to ring it.</p>
+  <fieldset id="m-controls">
+    <section class="card">
+      <h2 class="headed"><svg class="badge orange" aria-hidden="true"><use href="#i-bell"/></svg>Find My Watch</h2>
+      <p class="soft">Rings at full volume and vibrates for up to a minute, also on silent.</p>
+      <button class="main" id="m-ring" type="button">Ring My Watch</button>
+    </section>
+  </fieldset>
+  <ul class="card links badged">
+    <li><a href="#apps"><svg class="badge teal" aria-hidden="true"><use href="#i-apps"/></svg><span class="name">Apps</span><span class="soft" id="m-count"></span><svg class="chevron end"><use href="#i-right"/></svg></a></li>
+    <li><a href="#health"><svg class="badge pink" aria-hidden="true"><use href="#i-heart"/></svg><span class="name">Apple Health</span><span class="soft" id="m-health"></span><svg class="chevron end"><use href="#i-right"/></svg></a></li>
+    <li><a href="#history"><svg class="badge blue" aria-hidden="true"><use href="#i-save"/></svg><span class="name">Back Up History</span><span class="soft" id="m-backup"></span><svg class="chevron end"><use href="#i-right"/></svg></a></li>
+    <li><a id="checks" href="check.html"><svg class="badge green" aria-hidden="true"><use href="#i-bluetooth"/></svg><span class="name">Connection Checks</span><span class="soft">See what works if the watch won't connect</span><svg class="chevron end"><use href="#i-right"/></svg></a></li>
+  </ul>
+  <section class="card">
+    <h2 class="headed"><svg class="badge grey" aria-hidden="true"><use href="#i-info"/></svg>About</h2>
+    <dl class="list flat" id="m-about"></dl>
+  </section>
+</main>
+
+<main id="apps" hidden>
+  <p class="card note" id="m-apart" hidden>Connect your watch to see its apps.</p>
+  <p class="foot" id="m-space" role="status"></p>
+  <fieldset id="m-list" class="card" aria-label="Apps"></fieldset>
+</main>
+
+<p class="toast" id="m-message" role="status"></p>
+
+<script src="protocol.js"></script>
+<script src="metrics.js"></script>
+<script src="store.js"></script>
+<script src="link.js"></script>
+<script src="draw.js"></script>
+<script src="workouts.js"></script>
+<script src="watch.js"></script>
+<script src="health.js"></script>
+<script src="pull.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
