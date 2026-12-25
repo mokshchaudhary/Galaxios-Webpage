@@ -14,16 +14,16 @@ Health, workouts and watch controls over Bluetooth. No account and no server.
 
 <br>
 
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/summary-dark.png"><img src="docs/summary.png" width="200" alt="Summary with battery, steps, heart rate and sleep"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.png"><img src="docs/steps.png" width="200" alt="Steps of the last seven days with trends"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/workout-dark.png"><img src="docs/workout.png" width="200" alt="A run with its route"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/watch-dark.png"><img src="docs/watch.png" width="200" alt="My Watch with its options"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/summary-dark.png"><img src="docs/summary.png" width="160" alt="Summary with battery, steps, heart rate and sleep"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.png"><img src="docs/steps.png" width="160" alt="Steps of the last seven days with trends"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/workout-dark.png"><img src="docs/workout.png" width="160" alt="A run with its route"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/watch-dark.png"><img src="docs/watch.png" width="160" alt="My Watch with its options"></picture>
 
 </div>
 
 ## What it does
 
-| | |
+| Part | What you get |
 | --- | --- |
 | ❤️ **Health** | Steps, distance, floors, heart rate, sleep and energy by day, week and month, with trends and a step goal |
 | 🏃 **Workouts** | Route, pace, splits and heart rate, with GPX export |
@@ -88,4 +88,4 @@ node stamp.js                # run before every upload
 
 ## Credits
 
-The data format, and the way some numbers are counted, come from [Galaxios](https://github.com/sherifrahim/galaxios), used under its MIT licence (see [GALAXIOS-LICENSE](GALAXIOS-LICENSE)). This project isn't connected to Galaxios, beacio, Samsung or Apple, and it isn't a medical device.
+The data format, and the way some numbers are counted, come from [Galaxios](https://github.com/sherifrahim/galaxios), used under its MIT licence (see [its text](docs/galaxios-license.txt)). This project isn't connected to Galaxios, beacio, Samsung or Apple, and it isn't a medical device.
